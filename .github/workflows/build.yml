@@ -1,0 +1,48 @@
+name: Build APKs
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK platforms and build tools
+        run: |
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Create Gradle wrapper
+        run: |
+          gradle wrapper --gradle-version 8.7
+
+      - name: Build both modules
+        run: |
+          chmod +x gradlew
+          ./gradlew :spoofer:assembleDebug :flagfix:assembleDebug
+
+      - name: Upload spoofer APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: spoofer-debug
+          path: spoofer/build/outputs/apk/debug/spoofer-debug.apk
+
+      - name: Upload flagfix APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: flagfix-debug
+          path: flagfix/build/outputs/apk/debug/flagfix-debug.apk
