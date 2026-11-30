@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GeoHide Spoofer</string>
+    <string name="title_spoofer">Mock GPS Spoofer</string>
+    <string name="label_latitude">Latitude (-90 to 90)</string>
+    <string name="hint_latitude">37.7749</string>
+    <string name="label_longitude">Longitude (-180 to 180)</string>
+    <string name="hint_longitude">-122.4194</string>
+    <string name="label_accuracy">Accuracy (meters)</string>
+    <string name="hint_accuracy">5</string>
+    <string name="label_jitter">Enable ±0.00002° jitter</string>
+    <string name="btn_start">Start</string>
+    <string name="btn_stop">Stop</string>
+    <string name="status_idle">Idle</string>
+    <string name="status_stopped">Stopped</string>
+    <string name="status_permission_denied">Location permission is required</string>
+    <string name="err_invalid_latitude">Enter a valid latitude</string>
+    <string name="err_invalid_longitude">Enter a valid longitude (-180 to 180)</string>
+    <string name="err_invalid_accuracy">Enter a valid non-negative accuracy</string>
+    <string name="notif_channel_name">Location Spoofing</string>
+    <string name="notif_title">GeoHide Spoofer</string>
+    <string name="notif_text">Streaming position</string>
+</resources>

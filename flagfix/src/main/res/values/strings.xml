@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GeoHide FlagFix</string>
+    <string name="xposed_description">Clears the injected-location flag.</string>
+    <string name="module_active_text">Module active</string>
+</resources>
